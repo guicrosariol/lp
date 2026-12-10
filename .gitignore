@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.tsbuildinfo
+
+# material interno (fora do repo público)
+.impeccable/
+videos-brutos/
+guia-producao-e-edicao-videos.md
+PRODUCT.md
