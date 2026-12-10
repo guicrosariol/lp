@@ -198,7 +198,7 @@ export interface StyleDemo {
 }
 
 /** Estilos que já têm vídeo em public/videos/estilos/<id>.mp4 (e o pôster <id>.jpg). */
-const STYLE_VIDEOS_READY = new Set(['montador', 'dinamico-creator', 'editorial', 'pop-cor', 'tech-mono', 'estudio-noir']);
+const STYLE_VIDEOS_READY = new Set(['montador', 'dinamico-creator', 'editorial', 'pop-cor', 'tech-mono', 'estudio-noir', 'pregao', 'prontuario', 'autos', 'caderno-de-receita', 'placar', 'planta-baixa', 'lousa', 'sessao']);
 
 const demo = (id: string) =>
   STYLE_VIDEOS_READY.has(id)
@@ -213,14 +213,14 @@ export const STYLE_DEMOS: StyleDemo[] = [
   { id: 'pop-cor', name: 'Pop / Cor', niche: 'Criadores, tendências, beleza e listas', pitch: '3 apps que salvaram meu conteúdo', bg: '#F3F1EA', ink: '#111111', accent: '#C8F031', ...demo('pop-cor') },
   { id: 'tech-mono', name: 'Tech / Mono', niche: 'Tecnologia, IA, apps e tutoriais', pitch: 'E-mail no piloto automático', bg: '#F2F1EE', ink: '#16161A', accent: '#D4552B', onAccent: '#FFFFFF', ...demo('tech-mono') },
   { id: 'estudio-noir', name: 'Estúdio Noir', niche: 'História pessoal, carreira e virada', pitch: 'Larguei um salário de 8 mil', bg: '#0B0B0C', ink: '#FFFFFF', accent: '#FF2A2A', onAccent: '#FFFFFF', ...demo('estudio-noir') },
-  { id: 'pregao', name: 'Pregão', niche: 'Finanças, investimentos e economia', pitch: '', bg: '#0A0A0A', ink: '#F2F2F2', accent: '#FFB000', ...demo('pregao') },
-  { id: 'prontuario', name: 'Prontuário', niche: 'Médicos, dentistas e saúde', pitch: '', bg: '#FBF7F3', ink: '#1D2528', accent: '#1F7A6B', onAccent: '#FFFFFF', ...demo('prontuario') },
-  { id: 'autos', name: 'Autos', niche: 'Advogados, contadores e direitos', pitch: '', bg: '#F3EEE2', ink: '#1A1A1A', accent: '#FFE45C', ...demo('autos') },
-  { id: 'caderno-de-receita', name: 'Caderno de Receita', niche: 'Receitas, confeitaria e cozinha', pitch: '', bg: '#FFF8EC', ink: '#3B2A20', accent: '#E4572E', onAccent: '#FFFFFF', ...demo('caderno-de-receita') },
-  { id: 'placar', name: 'Placar', niche: 'Treino, corrida, lutas e esporte', pitch: '', bg: '#0B0B0B', ink: '#FFFFFF', accent: '#FFD400', ...demo('placar') },
-  { id: 'planta-baixa', name: 'Planta Baixa', niche: 'Imóveis, arquitetura e obra', pitch: '', bg: '#EDE6D6', ink: '#2B2B2B', accent: '#C65D3B', onAccent: '#FFFFFF', ...demo('planta-baixa') },
-  { id: 'lousa', name: 'Lousa', niche: 'Aulas, concursos, ENEM e idiomas', pitch: '', bg: '#2E4A3B', ink: '#F2F0E6', accent: '#F4D35E', ...demo('lousa') },
-  { id: 'sessao', name: 'Sessão', niche: 'Psicologia, terapia e bem-estar', pitch: '', bg: '#EFE6DA', ink: '#3E3A36', accent: '#C08A6B', onAccent: '#FFFFFF', ...demo('sessao') },
+  { id: 'pregao', name: 'Pregão', niche: 'Finanças, investimentos e economia', pitch: 'R$ 200 por mês em 20 anos', bg: '#0A0A0A', ink: '#F2F2F2', accent: '#FFB000', ...demo('pregao') },
+  { id: 'prontuario', name: 'Prontuário', niche: 'Médicos, dentistas e saúde', pitch: '12 por 8 é pressão normal?', bg: '#FBF7F3', ink: '#1D2528', accent: '#1F7A6B', onAccent: '#FFFFFF', ...demo('prontuario') },
+  { id: 'autos', name: 'Autos', niche: 'Advogados, contadores e direitos', pitch: 'Comprou online e se arrependeu?', bg: '#F3EEE2', ink: '#1A1A1A', accent: '#FFE45C', ...demo('autos') },
+  { id: 'caderno-de-receita', name: 'Caderno de Receita', niche: 'Receitas, confeitaria e cozinha', pitch: 'Bolo de caneca em 3 minutos', bg: '#FFF8EC', ink: '#3B2A20', accent: '#E4572E', onAccent: '#FFFFFF', ...demo('caderno-de-receita') },
+  { id: 'placar', name: 'Placar', niche: 'Treino, corrida, lutas e esporte', pitch: '4 séries de 12', bg: '#0B0B0B', ink: '#FFFFFF', accent: '#FFD400', ...demo('placar') },
+  { id: 'planta-baixa', name: 'Planta Baixa', niche: 'Imóveis, arquitetura e obra', pitch: '42 metros que parecem o dobro', bg: '#EDE6D6', ink: '#2B2B2B', accent: '#C65D3B', onAccent: '#FFFFFF', ...demo('planta-baixa') },
+  { id: 'lousa', name: 'Lousa', niche: 'Aulas, concursos, ENEM e idiomas', pitch: 'Crase em 30 segundos', bg: '#2E4A3B', ink: '#F2F0E6', accent: '#F4D35E', ...demo('lousa') },
+  { id: 'sessao', name: 'Sessão', niche: 'Psicologia, terapia e bem-estar', pitch: 'Aquele aperto antes de dormir', bg: '#EFE6DA', ink: '#3E3A36', accent: '#C08A6B', onAccent: '#FFFFFF', ...demo('sessao') },
 ];
 
 export const COURSE_LESSONS = [
@@ -237,7 +237,7 @@ export const COURSE_LESSONS = [
 export const OFFER_STACK = [
   { item: 'Curso Completo Seu Editor (da instalação ao vídeo publicado)', value: 'R$ 147', included: false },
   { item: 'Pacote Completo Seu Editor (Claude Code, Codex e Antigravity)', value: 'R$ 120', included: false },
-  { item: '+10 Templates Visuais de Marca Prontos (editáveis com suas cores)', value: 'R$ 45', included: false },
+  { item: '14 Estilos de Edição Prontos, um para cada nicho (editáveis com suas cores)', value: 'R$ 45', included: false },
   { item: '+15 Presets de Legenda Viral de Alta Retenção', value: 'R$ 25', included: false },
   { item: 'Bônus 1: Gerador Automático de Capas & Thumbnails', value: 'R$ 40', included: false },
   { item: 'Bônus 2: Biblioteca com +250 Animações e +30 Efeitos Sonoros', value: 'R$ 40', included: false },
@@ -273,7 +273,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'Posso personalizar com as cores e fontes da minha marca?',
-    a: 'Sim. Você recebe +10 templates prontos e nas aulas aprende em 2 minutos a trocar paleta, tipografia e estilo de legenda para todos os seus vídeos saírem com a identidade visual da sua marca.',
+    a: 'Sim. Você recebe 14 estilos de edição prontos, um para cada nicho, e nas aulas aprende em 2 minutos a trocar paleta, tipografia e estilo de legenda para todos os seus vídeos saírem com a identidade visual da sua marca.',
   },
   {
     q: 'Posso usar para editar vídeos de clientes ou anúncios da minha empresa?',
