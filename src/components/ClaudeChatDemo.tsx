@@ -170,9 +170,10 @@ export function ClaudeChatDemo() {
                     </svg>
 
                     <div className="w-[146px] sm:w-[168px] aspect-[9/15] rounded-[6px] border-2 border-white/25 bg-[#24211c] overflow-hidden flex flex-col justify-between p-3 relative shrink-0">
-                      {PRODUCT_CONFIG.heroVideoUrl ? (
+                      {PRODUCT_CONFIG.chatResultVideoUrl ? (
                         <video
-                          src={PRODUCT_CONFIG.heroVideoUrl}
+                          src={PRODUCT_CONFIG.chatResultVideoUrl}
+                          poster={PRODUCT_CONFIG.chatResultPosterUrl}
                           autoPlay
                           loop
                           muted

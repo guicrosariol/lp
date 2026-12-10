@@ -8,16 +8,19 @@ export const PRODUCT_CONFIG = {
   brandName: 'SEU EDITOR',
   tagline: 'Curso + Pacote Seu Editor + Templates de Edição de Vídeo com IA',
   topBarText: 'OFERTA DE LANÇAMENTO · ACESSO IMEDIATO AO SEU EDITOR + CURSO + TEMPLATES',
-  checkoutUrl: '#oferta', // [EDITAR] Troque pelo link real da Kiwify / Hotmart / Stripe
+  checkoutUrl: 'https://pay.cakto.com.br/8npkt85_1441138',
   anchorPrice: 'R$ 437', // [EDITAR] Preço âncora real
-  priceCash: 'R$ 67', // [EDITAR] Preço low-ticket à vista
-  priceInstallments: 'ou 12x de R$ 6,93 no cartão', // [EDITAR] Parcelamento real
+  priceCash: 'R$ 57,80',
+  priceInstallments: 'ou 12x de R$ 5,97 no cartão',
   guaranteeDays: 7,
   // [EDITAR] Vídeos de exemplo: troque pelas URLs dos MP4s definitivos.
-  // heroVideoUrl é o vídeo editado do herói (e do resultado na conversa);
+  // heroVideoUrl é o vídeo editado do herói;
   // heroBeforeVideoUrl é o bruto do mesmo vídeo (deixe '' para esconder o botão Bruto/Editado).
   heroVideoUrl: '/videos/depois/02-animacao-fala.mp4',
   heroBeforeVideoUrl: '/videos/antes/02-animacao-fala.mp4',
+  // Vídeo que o Claude devolve na conversa de demonstração: o estilo Montador (o desta página).
+  chatResultVideoUrl: '/videos/estilos/montador.mp4',
+  chatResultPosterUrl: '/videos/estilos/montador.jpg',
 };
 
 /** Preço à vista como número, para as contas da página. */
@@ -179,91 +182,45 @@ export const VIDEO_SHOWCASE_STYLES: VideoShowcaseStyle[] = [
   },
 ];
 
-export const BRAND_TEMPLATES: Array<{
+export interface StyleDemo {
+  id: string;
   name: string;
   niche: string;
+  /** O que o roteiro de demonstração fala (vira o título do card). */
+  pitch: string;
   bg: string;
   ink: string;
   accent: string;
   onAccent?: string;
-  badge: string;
-  caption: string;
-}> = [
-  {
-    name: 'Lápis de Montador',
-    niche: 'O estilo desta página · Criadores & negócios',
-    bg: '#F1F0EB',
-    ink: '#16130F',
-    accent: '#D3281C',
-    onAccent: '#FFFFFF',
-    badge: 'ALTA RETENÇÃO',
-    caption: 'CORTA EM 1 COMANDO',
-  },
-  {
-    name: 'Luxo Editorial',
-    niche: 'Moda, estética, arquitetura e imóveis',
-    bg: '#161412',
-    ink: '#F7EFE4',
-    accent: '#D8B47C',
-    badge: 'MINIMAL',
-    caption: 'DETALHE QUE VENDE',
-  },
-  {
-    name: 'Pop Vibrante',
-    niche: 'E-commerce, lifestyle, food e varejo',
-    bg: '#FF4FA3',
-    ink: '#FFFFFF',
-    accent: '#CDF13B',
-    badge: 'VIRAL REELS',
-    caption: 'OLHA ESSE RESULTADO',
-  },
-  {
-    name: 'Lousa Didática',
-    niche: 'Professores, cursos e explicações',
-    bg: '#13261E',
-    ink: '#F5F7F2',
-    accent: '#7CF2C2',
-    badge: 'AULA RÁPIDA',
-    caption: 'PASSO 1 → PASSO 3',
-  },
-  {
-    name: 'Tech Terminal',
-    niche: 'Programação, IA e automação',
-    bg: '#0E1220',
-    ink: '#E6F1FF',
-    accent: '#3046FF',
-    onAccent: '#FFFFFF',
-    badge: 'CODE + IA',
-    caption: 'WORKFLOW AUTOMÁTICO',
-  },
-  {
-    name: 'Consultoria Clean',
-    niche: 'Finanças, direito, saúde e B2B',
-    bg: '#F4F6FB',
-    ink: '#111827',
-    accent: '#3046FF',
-    onAccent: '#FFFFFF',
-    badge: 'AUTORIDADE',
-    caption: '3 ERROS NO SEU CAIXA',
-  },
-  {
-    name: 'Pixel Arcade',
-    niche: 'Games, cultura pop e curiosidades',
-    bg: '#1B1136',
-    ink: '#FFFFFF',
-    accent: '#FF4D2E',
-    badge: 'GAMING',
-    caption: 'LEVEL UP NA EDIÇÃO',
-  },
-  {
-    name: 'Cinema Contraste',
-    niche: 'Storytelling, documentário e marca pessoal',
-    bg: '#111111',
-    ink: '#FFF6E6',
-    accent: '#FF4D2E',
-    badge: 'STORY',
-    caption: 'NINGUÉM TE CONTOU ISSO',
-  },
+  /** Vídeo de demonstração sem áudio (deixe '' enquanto não houver: o card mostra só as cores). */
+  videoUrl: string;
+  posterUrl: string;
+}
+
+/** Estilos que já têm vídeo em public/videos/estilos/<id>.mp4 (e o pôster <id>.jpg). */
+const STYLE_VIDEOS_READY = new Set(['montador', 'dinamico-creator', 'editorial', 'pop-cor', 'tech-mono', 'estudio-noir']);
+
+const demo = (id: string) =>
+  STYLE_VIDEOS_READY.has(id)
+    ? { videoUrl: `/videos/estilos/${id}.mp4`, posterUrl: `/videos/estilos/${id}.jpg` }
+    : { videoUrl: '', posterUrl: '' };
+
+/** Os 14 estilos do Seu Editor, na ordem da vitrine. Cada vídeo usa a mesma gravação de fundo. */
+export const STYLE_DEMOS: StyleDemo[] = [
+  { id: 'montador', name: 'Montador', niche: 'O estilo desta página · processo e bastidor', pitch: 'Grava, pede, publica', bg: '#F1F0EB', ink: '#16130F', accent: '#D3281C', onAccent: '#FFFFFF', ...demo('montador') },
+  { id: 'dinamico-creator', name: 'Dinâmico / Creator', niche: 'Dicas, humor, react e desafios', pitch: 'Seu Reels morre em 3 segundos', bg: '#0A0A0F', ink: '#FFFFFF', accent: '#FFE14D', ...demo('dinamico-creator') },
+  { id: 'editorial', name: 'Editorial', niche: 'Negócios, design, moda e alto padrão', pitch: 'O que faz um ambiente parecer caro', bg: '#0E2A1F', ink: '#F3EBD8', accent: '#D2AC5B', ...demo('editorial') },
+  { id: 'pop-cor', name: 'Pop / Cor', niche: 'Criadores, tendências, beleza e listas', pitch: '3 apps que salvaram meu conteúdo', bg: '#F3F1EA', ink: '#111111', accent: '#C8F031', ...demo('pop-cor') },
+  { id: 'tech-mono', name: 'Tech / Mono', niche: 'Tecnologia, IA, apps e tutoriais', pitch: 'E-mail no piloto automático', bg: '#F2F1EE', ink: '#16161A', accent: '#D4552B', onAccent: '#FFFFFF', ...demo('tech-mono') },
+  { id: 'estudio-noir', name: 'Estúdio Noir', niche: 'História pessoal, carreira e virada', pitch: 'Larguei um salário de 8 mil', bg: '#0B0B0C', ink: '#FFFFFF', accent: '#FF2A2A', onAccent: '#FFFFFF', ...demo('estudio-noir') },
+  { id: 'pregao', name: 'Pregão', niche: 'Finanças, investimentos e economia', pitch: '', bg: '#0A0A0A', ink: '#F2F2F2', accent: '#FFB000', ...demo('pregao') },
+  { id: 'prontuario', name: 'Prontuário', niche: 'Médicos, dentistas e saúde', pitch: '', bg: '#FBF7F3', ink: '#1D2528', accent: '#1F7A6B', onAccent: '#FFFFFF', ...demo('prontuario') },
+  { id: 'autos', name: 'Autos', niche: 'Advogados, contadores e direitos', pitch: '', bg: '#F3EEE2', ink: '#1A1A1A', accent: '#FFE45C', ...demo('autos') },
+  { id: 'caderno-de-receita', name: 'Caderno de Receita', niche: 'Receitas, confeitaria e cozinha', pitch: '', bg: '#FFF8EC', ink: '#3B2A20', accent: '#E4572E', onAccent: '#FFFFFF', ...demo('caderno-de-receita') },
+  { id: 'placar', name: 'Placar', niche: 'Treino, corrida, lutas e esporte', pitch: '', bg: '#0B0B0B', ink: '#FFFFFF', accent: '#FFD400', ...demo('placar') },
+  { id: 'planta-baixa', name: 'Planta Baixa', niche: 'Imóveis, arquitetura e obra', pitch: '', bg: '#EDE6D6', ink: '#2B2B2B', accent: '#C65D3B', onAccent: '#FFFFFF', ...demo('planta-baixa') },
+  { id: 'lousa', name: 'Lousa', niche: 'Aulas, concursos, ENEM e idiomas', pitch: '', bg: '#2E4A3B', ink: '#F2F0E6', accent: '#F4D35E', ...demo('lousa') },
+  { id: 'sessao', name: 'Sessão', niche: 'Psicologia, terapia e bem-estar', pitch: '', bg: '#EFE6DA', ink: '#3E3A36', accent: '#C08A6B', onAccent: '#FFFFFF', ...demo('sessao') },
 ];
 
 export const COURSE_LESSONS = [

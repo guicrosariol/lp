@@ -1,6 +1,7 @@
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PencilCircle } from './marks';
-import { BRAND_TEMPLATES } from '../config/product';
+import { STYLE_DEMOS, type StyleDemo } from '../config/product';
 
 const PAIN_CARDS = [
   {
@@ -20,49 +21,68 @@ const PAIN_CARDS = [
   },
 ];
 
-const SECOND_ROW_TEMPLATES = [
-  ...BRAND_TEMPLATES.slice(4),
-  ...BRAND_TEMPLATES.slice(0, 4),
-];
+/** Card de um estilo: o vídeo de demonstração (sem áudio) toca só enquanto está visível. */
+function StyleCard({ style }: { style: StyleDemo }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(!style.videoUrl);
 
-type BrandTemplate = (typeof BRAND_TEMPLATES)[number];
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || failed) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [failed]);
 
-function TemplateCard({ tpl }: { tpl: BrandTemplate }) {
   return (
-    <div className="w-[215px] sm:w-[245px] shrink-0 pr-5">
+    <li className="snap-start shrink-0 w-[230px] sm:w-[260px]">
       <div
-        className="aspect-[9/14] rounded-[4px] ring-1 ring-paper/10 p-4 sm:p-5 flex flex-col justify-between"
-        style={{ backgroundColor: tpl.bg, color: tpl.ink }}
+        className="relative aspect-[9/16] rounded-[4px] overflow-hidden ring-1 ring-paper/10"
+        style={{ backgroundColor: style.bg, color: style.ink }}
       >
-        <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
-          <span
-            className="px-2 py-0.5 rounded-[3px]"
-            style={{ backgroundColor: tpl.accent, color: tpl.onAccent ?? '#16130F' }}
-          >
-            {tpl.badge}
-          </span>
-          <span className="opacity-60">9:16</span>
-        </div>
-
-        <div className="my-auto text-center">
-          <div
-            className="inline-block px-3 py-1.5 font-display text-[19px] sm:text-[21px] leading-none -rotate-1"
-            style={{ backgroundColor: tpl.accent, color: tpl.onAccent ?? '#16130F' }}
-          >
-            {tpl.caption}
+        {failed ? (
+          <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
+            <span
+              className="px-3 py-1.5 font-display text-[22px] leading-none -rotate-1"
+              style={{ backgroundColor: style.accent, color: style.onAccent ?? '#16130F' }}
+            >
+              {style.name.toUpperCase()}
+            </span>
           </div>
-        </div>
-
-        <div className="pt-3 border-t border-current/15 flex items-center justify-between text-[11px] font-semibold opacity-75">
-          <span>Template pronto</span>
-          <span>Editável</span>
-        </div>
+        ) : (
+          <video
+            ref={videoRef}
+            className="absolute inset-0 w-full h-full object-cover"
+            src={style.videoUrl}
+            poster={style.posterUrl}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={`Vídeo de exemplo do estilo ${style.name}`}
+            onError={() => setFailed(true)}
+          />
+        )}
       </div>
-    </div>
+      <p className="mt-3 font-display text-[24px] text-paper">{style.name}</p>
+      <p className="mt-1 text-[14px] text-paper/60 leading-snug">{style.niche}</p>
+    </li>
   );
 }
 
 export function PainAndTemplates() {
+  const trackRef = useRef<HTMLUListElement>(null);
+  const scrollBy = (dir: number) => {
+    const track = trackRef.current;
+    if (track) track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
   return (
     <>
       <section id="para-quem" className="py-20 sm:py-28">
@@ -113,7 +133,7 @@ export function PainAndTemplates() {
 
       <section
         id="templates"
-        className="bg-film text-paper py-20 sm:py-28 overflow-hidden"
+        className="bg-film text-paper py-20 sm:py-28"
       >
         <div className="wrap">
           <div className="max-w-[720px]">
@@ -121,28 +141,33 @@ export function PainAndTemplates() {
               Seu vídeo com a cara <PencilCircle delay={0.2} className="text-pencil-light">da sua marca.</PencilCircle>
             </h2>
             <p className="mt-6 text-lg text-paper/70 max-w-[52ch]">
-              +10 templates prontos de múltiplos nichos. Troque pelas cores da sua identidade e
-              todo vídeo sai padronizado.
+              {STYLE_DEMOS.length} estilos prontos, um para cada nicho. Escolha o seu, troque pelas cores
+              da sua marca e todo vídeo sai padronizado.
             </p>
           </div>
         </div>
 
-        <div
-          className="mt-12 w-full overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent_0%,black_5%,black_95%,transparent_100%)] sm:[mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%)]"
-        >
-          <div className="space-y-5">
-            {/* Row 1: Scrolling Left */}
-            <div className="templates-track">
-              {[...BRAND_TEMPLATES, ...BRAND_TEMPLATES].map((tpl, idx) => (
-                <TemplateCard key={`row1-${tpl.name}-${idx}`} tpl={tpl} />
-              ))}
-            </div>
-
-            {/* Row 2: Scrolling Right */}
-            <div className="templates-track-reverse">
-              {[...SECOND_ROW_TEMPLATES, ...SECOND_ROW_TEMPLATES].map((tpl, idx) => (
-                <TemplateCard key={`row2-${tpl.name}-${idx}`} tpl={tpl} />
-              ))}
+        <div className="wrap mt-12">
+          <ul
+            ref={trackRef}
+            className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label="Estilos do Seu Editor"
+          >
+            {STYLE_DEMOS.map((style) => (
+              <StyleCard key={style.id} style={style} />
+            ))}
+          </ul>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <p className="text-sm text-paper/60">
+              Todos editados a partir da mesma gravação. Só o estilo muda.
+            </p>
+            <div className="hidden sm:flex gap-2">
+              <button type="button" className="w-10 h-10 rounded-full ring-1 ring-paper/25 flex items-center justify-center text-paper hover:bg-paper/10" onClick={() => scrollBy(-1)} aria-label="Estilos anteriores">
+                <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
+              </button>
+              <button type="button" className="w-10 h-10 rounded-full ring-1 ring-paper/25 flex items-center justify-center text-paper hover:bg-paper/10" onClick={() => scrollBy(1)} aria-label="Próximos estilos">
+                <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+              </button>
             </div>
           </div>
         </div>

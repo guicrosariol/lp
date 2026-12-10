@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Header do checkout · Seu Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  /*
+   * Fundo transparente: o banner assume a cor da página do checkout.
+   * ?v=mobile → versão de celular (400×190). Padrão: desktop (800×200).
+   * ?bg=1 → pinta o fundo de papel, só para pré-visualizar.
+   */
+  :root { --ink:#16130f; --ink-soft:#4a453e; --pencil:#d3281c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  .bg body { background: #ecebe6; }
+  .banner {
+    width: 800px; height: 200px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: var(--ink); text-align: center;
+    font-family: 'Archivo', system-ui, sans-serif;
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: .14em;
+    color: var(--pencil); text-transform: uppercase;
+  }
+  .eyebrow::before, .eyebrow::after { content: ''; width: 28px; height: 1.5px; background: currentColor; opacity: .55; }
+  h1 {
+    margin-top: 14px;
+    font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: -.005em;
+    font-variation-settings: 'wdth' 68; text-transform: uppercase;
+  }
+  .mark { position: relative; display: inline-block; color: var(--pencil); }
+  .mark svg { position: absolute; left: -2%; bottom: -9px; width: 104%; height: 10px; overflow: visible; }
+  .mark path { fill: none; stroke: var(--pencil); stroke-width: 3; stroke-linecap: round; }
+  .trust {
+    margin-top: 28px; display: flex; gap: 26px;
+    font-weight: 600; font-size: 14px; color: var(--ink-soft);
+  }
+  .trust span { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .trust svg { width: 17px; height: 17px; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Celular */
+  .mobile .banner { width: 400px; height: 190px; }
+  .mobile .eyebrow { font-size: 10.5px; }
+  .mobile h1 { font-size: 31px; margin-top: 11px; }
+  .mobile .mark svg { bottom: -7px; }
+  .mobile .mark path { stroke-width: 2.4; }
+  .mobile .trust { margin-top: 23px; gap: 14px; font-size: 12px; }
+  .mobile .trust span { gap: 5px; }
+  .mobile .trust svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <p class="eyebrow">Finalize sua compra</p>
+  <h1>Falta 1 passo pra nunca mais<br />
+    <span class="mark">editar vídeo na mão.
+      <svg viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true">
+        <path vector-effect="non-scaling-stroke" d="M2 6 C 60 2, 120 8, 180 4 C 230 1, 270 6, 298 3"/>
+      </svg>
+    </span>
+  </h1>
+  <p class="trust">
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><i data-m="Compra segura">Compra 100% segura</i></span>
+    <span><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><i>Acesso imediato</i></span>
+    <span><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.500 3.400 8 8 9 4.600-1 8-4.500 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><i data-m="Garantia 7 dias">Garantia de 7 dias</i></span>
+  </p>
+</div>
+<style>.trust i { font-style: normal; }</style>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('bg')) document.documentElement.classList.add('bg');
+  if (q.get('v') === 'mobile') {
+    document.documentElement.classList.add('mobile');
+    document.querySelectorAll('[data-m]').forEach((el) => (el.textContent = el.dataset.m));
+  }
+</script>
+</body>
+</html>
