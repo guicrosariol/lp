@@ -13,6 +13,7 @@ type Fbq = ((...args: unknown[]) => void) & {
   queue: unknown[][];
   push: unknown;
   loaded: boolean;
+  disablePushState: boolean;
   version: string;
 };
 
@@ -33,6 +34,8 @@ function carregarPixel(id: string) {
   fbq.push = fbq;
   fbq.loaded = true;
   fbq.version = '2.0';
+  // Sem isto, cada botão que rola até #oferta contaria como outra visita.
+  fbq.disablePushState = true;
   window.fbq = fbq;
   window._fbq = fbq;
 
