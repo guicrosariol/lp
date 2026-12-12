@@ -9,6 +9,7 @@ export const PRODUCT_CONFIG = {
   tagline: 'Curso + Pacote Seu Editor + Templates de Edição de Vídeo com IA',
   topBarText: 'OFERTA DE LANÇAMENTO · ACESSO IMEDIATO AO SEU EDITOR + CURSO + TEMPLATES',
   checkoutUrl: 'https://pay.cakto.com.br/8npkt85_1441138',
+  metaPixelId: '1479018004422664', // pixel "Seu Editor" da Meta. Vazio = pixel desligado
   anchorPrice: 'R$ 437', // [EDITAR] Preço âncora real
   priceCash: 'R$ 57,80',
   priceInstallments: 'ou 12x de R$ 5,97 no cartão',
